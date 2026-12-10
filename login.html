@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173F35">
+    <title>Login & Pendaftaran | Citra Wastra Museum</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../public/css/auth.css">
+    <script src="../public/js/auth.js" defer></script>
+</head>
+
+<body class="cw-auth-page">
+    <header class="cw-auth-header">
+        <a class="cw-auth-brand" href="../index.html" aria-label="Citra Wastra Museum - Beranda">
+            <span class="cw-auth-brand-mark">CW</span>
+            <span class="cw-auth-brand-copy">
+                <strong>CITRA WASTRA</strong>
+                <small>MUSEUM WASTRA NUSANTARA</small>
+            </span>
+        </a>
+
+        <a class="cw-auth-back" href="../index.html">
+            <span aria-hidden="true">←</span> Kembali ke Beranda
+        </a>
+    </header>
+
+    <main class="cw-auth-main">
+        <section class="cw-auth-card" aria-label="Autentikasi pengunjung">
+
+            <!-- PANEL KIRI -->
+            <aside class="cw-auth-aside">
+                <div class="cw-auth-aside-top">
+                    <span class="cw-auth-eyebrow">
+                        <span class="cw-auth-dot"></span>
+                        RUANG BUDAYA NUSANTARA
+                    </span>
+
+                    <div class="cw-auth-art" aria-hidden="true">
+                        <span class="cw-art-ring cw-art-ring-one"></span>
+                        <span class="cw-art-ring cw-art-ring-two"></span>
+                        <span class="cw-art-diamond cw-art-diamond-one"></span>
+                        <span class="cw-art-diamond cw-art-diamond-two"></span>
+                        <span class="cw-art-sun"></span>
+
+                        <div class="cw-art-caption">
+                            <small>WARISAN YANG BERCERITA</small>
+                            <span>Jejak Wastra,<br><i>Makna Nusantara.</i></span>
+                        </div>
+                    </div>
+
+                    <p class="cw-auth-aside-description">
+                        Kenali ragam batik Nusantara melalui motif, makna,
+                        teknik, dan cerita budaya yang diwariskan lintas generasi.
+                    </p>
+                </div>
+
+                <div class="cw-auth-aside-bottom">
+                    <span class="cw-auth-aside-line"></span>
+                    <p>Merawat warisan, membuka wawasan.</p>
+                    <small>CITRA WASTRA MUSEUM</small>
+                </div>
+            </aside>
+
+            <!-- PANEL KANAN -->
+            <section class="cw-auth-panel">
+                <div class="cw-auth-mobile-brand">
+                    <span class="cw-auth-eyebrow">CITRA WASTRA MUSEUM</span>
+                </div>
+
+                <div class="cw-auth-tabs" role="tablist" aria-label="Pilih autentikasi">
+                    <button
+                        class="cw-auth-tab is-active"
+                        id="cw-tab-login"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="cw-login-view"
+                        data-auth-tab="login">
+                        Login
+                    </button>
+
+                    <button
+                        class="cw-auth-tab"
+                        id="cw-tab-signup"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="cw-signup-view"
+                        data-auth-tab="signup">
+                        Sign Up
+                    </button>
+                </div>
+
+                <div
+                    id="cw-auth-message"
+                    class="cw-auth-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- LOGIN -->
+                <section
+                    id="cw-login-view"
+                    class="cw-auth-view"
+                    role="tabpanel"
+                    aria-labelledby="cw-tab-login">
+
+                    <div class="cw-auth-heading">
+                        <span class="cw-auth-step-label">SELAMAT DATANG KEMBALI</span>
+                        <h1>Masuk ke <i>Citra Wastra.</i></h1>
+                        <p>
+                            Masuk untuk melanjutkan perjalananmu mengenal
+                            warisan wastra Nusantara.
+                        </p>
+                    </div>
+
+                    <form id="cw-login-form" novalidate>
+                        <div class="cw-auth-field">
+                            <label for="login_identity">Email atau username</label>
+                            <input
+                                id="login_identity"
+                                name="identity"
+                                type="text"
+                                autocomplete="username"
+                                placeholder="Masukkan email atau username"
+                                maxlength="190"
+                                required>
+                            <small class="cw-auth-error" data-error-for="login_identity"></small>
+                        </div>
+
+                        <div class="cw-auth-field">
+                            <div class="cw-auth-label-row">
+                                <label for="login_password">Kata sandi</label>
+                            </div>
+
+                            <div class="cw-auth-password">
+                                <input
+                                    id="login_password"
+                                    name="password"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    placeholder="Masukkan kata sandi"
+                                    required>
+                                <button
+                                    type="button"
+                                    class="cw-auth-password-toggle"
+                                    data-toggle-password="login_password"
+                                    aria-label="Tampilkan kata sandi">
+                                    Lihat
+                                </button>
+                            </div>
+                            <small class="cw-auth-error" data-error-for="login_password"></small>
+                        </div>
+
+                        <button class="cw-auth-submit" type="submit" id="cw-login-submit">
+                            Masuk ke Akun <span aria-hidden="true">→</span>
+                        </button>
+
+                        <p class="cw-auth-switch-copy">
+                            Belum punya akun?
+                            <button type="button" class="cw-auth-inline-link" data-open-signup>
+                                Buat akun
+                            </button>
+                        </p>
+                    </form>
+
+                    <div class="cw-auth-security-note">
+                        <span aria-hidden="true">◇</span>
+                        <p>Akun administrator diverifikasi oleh server dan memiliki akses khusus.</p>
+                    </div>
+                </section>
+
+                <!-- SIGN UP: TAHAP 1-5 -->
+                <section
+                    id="cw-signup-view"
+                    class="cw-auth-view"
+                    role="tabpanel"
+                    aria-labelledby="cw-tab-signup"
+                    hidden>
+
+                    <div class="cw-signup-progress">
+                        <div class="cw-signup-progress-top">
+                            <span class="cw-auth-step-label" id="cw-signup-stage-label">
+                                TAHAP 01 DARI 04
+                            </span>
+                            <span id="cw-signup-progress-text">25% selesai</span>
+                        </div>
+
+                        <div
+                            class="cw-signup-progress-track"
+                            id="cw-signup-progress-track"
+                            role="progressbar"
+                            aria-label="Kemajuan pendaftaran"
+                            aria-valuemin="1"
+                            aria-valuemax="4"
+                            aria-valuenow="1">
+                            <span id="cw-signup-progress-fill"></span>
+                        </div>
+                    </div>
+
+                    <form
+                        id="cw-signup-form"
+                        action="../backend/auth/register.php"
+                        method="post"
+                        novalidate>
+
+                        <!-- TAHAP 1: DATA PRIBADI -->
+                        <section class="cw-signup-step" data-signup-step="1">
+                            <div class="cw-auth-heading">
+                                <span class="cw-auth-step-label">01 / DATA PRIBADI</span>
+                                <h2>Kenali <i>dirimu.</i></h2>
+                                <p>Mulai dengan informasi dasar untuk akun museum.</p>
+                            </div>
+
+                            <div class="cw-auth-grid">
+                                <div class="cw-auth-field">
+                                    <label for="signup_first_name">Nama depan *</label>
+                                    <input
+                                        id="signup_first_name"
+                                        name="first_name"
+                                        type="text"
+                                        autocomplete="given-name"
+                                        placeholder="Nama depan"
+                                        maxlength="80"
+                                        required>
+                                    <small class="cw-auth-error" data-error-for="signup_first_name"></small>
+                                </div>
+
+                                <div class="cw-auth-field">
+                                    <label for="signup_last_name">Nama belakang</label>
+                                    <input
+                                        id="signup_last_name"
+                                        name="last_name"
+                                        type="text"
+                                        autocomplete="family-name"
+                                        placeholder="Nama belakang"
+                                        maxlength="80">
+                                    <small class="cw-auth-error" data-error-for="signup_last_name"></small>
+                                </div>
+
+                                <div class="cw-auth-field">
+                                    <label for="signup_birth_date">Tanggal lahir *</label>
+                                    <input
+                                        id="signup_birth_date"
+                                        name="birth_date"
+                                        type="date"
+                                        autocomplete="bday"
+                                        required>
+                                    <small class="cw-auth-error" data-error-for="signup_birth_date"></small>
+                                </div>
+
+                                <div class="cw-auth-field">
+                                    <label for="signup_gender">Jenis kelamin</label>
+                                    <select id="signup_gender" name="gender">
+                                        <option value="">Pilih (opsional)</option>
+                                        <option value="Laki-laki">Laki-laki</option>
+                                        <option value="Perempuan">Perempuan</option>
+                                        <option value="Tidak disebutkan">Tidak ingin menyebutkan</option>
+                                    </select>
+                                    <small class="cw-auth-error" data-error-for="signup_gender"></small>
+                                </div>
+
+                                <div class="cw-auth-field cw-auth-field-full">
+                                    <label for="signup_email">Alamat email *</label>
+                                    <input
+                                        id="signup_email"
+                                        name="email"
+                                        type="email"
+                                        autocomplete="email"
+                                        placeholder="nama@email.com"
+                                        maxlength="190"
+                                        required>
+                                    <small class="cw-auth-error" data-error-for="signup_email"></small>
+                                </div>
+
+                                <div class="cw-auth-field cw-auth-field-full">
+                                    <label for="signup_phone">Nomor telepon</label>
+                                    <input
+                                        id="signup_phone"
+                                        name="phone"
+                                        type="tel"
+                                        autocomplete="tel"
+                                        placeholder="Contoh: 081234567890"
+                                        maxlength="20">
+                                    <small class="cw-auth-error" data-error-for="signup_phone"></small>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- TAHAP 2: DETAIL AKUN -->
+                        <section class="cw-signup-step" data-signup-step="2" hidden>
+                            <div class="cw-auth-heading">
+                                <span class="cw-auth-step-label">02 / DETAIL AKUN</span>
+                                <h2>Buat akun <i>museum.</i></h2>
+                                <p>Gunakan informasi login yang mudah kamu ingat dan tetap aman.</p>
+                            </div>
+
+                            <div class="cw-auth-grid cw-auth-grid-single">
+                                <div class="cw-auth-field">
+                                    <label for="signup_username">Username *</label>
+                                    <input
+                                        id="signup_username"
+                                        name="username"
+                                        type="text"
+                                        autocomplete="username"
+                                        placeholder="Contoh: pencintawastra"
+                                        minlength="4"
+                                        maxlength="30"
+                                        pattern="[A-Za-z0-9_]+"
+                                        title="Gunakan huruf, angka, dan garis bawah."
+                                        required>
+                                    <small class="cw-auth-hint">Minimal 4 karakter; gunakan huruf, angka, atau garis bawah.</small>
+                                    <small class="cw-auth-error" data-error-for="signup_username"></small>
+                                </div>
+
+                                <div class="cw-auth-field">
+                                    <label for="signup_password">Kata sandi *</label>
+                                    <div class="cw-auth-password">
+                                        <input
+                                            id="signup_password"
+                                            name="password"
+                                            type="password"
+                                            autocomplete="new-password"
+                                            placeholder="Minimal 8 karakter"
+                                            minlength="8"
+                                            maxlength="72"
+                                            required>
+                                        <button
+                                            type="button"
+                                            class="cw-auth-password-toggle"
+                                            data-toggle-password="signup_password"
+                                            aria-label="Tampilkan kata sandi">
+                                            Lihat
+                                        </button>
+                                    </div>
+                                    <small class="cw-auth-error" data-error-for="signup_password"></small>
+                                </div>
+
+                                <div class="cw-auth-field">
+                                    <label for="signup_password_confirm">Konfirmasi kata sandi *</label>
+                                    <div class="cw-auth-password">
+                                        <input
+                                            id="signup_password_confirm"
+                                            name="password_confirm"
+                                            type="password"
+                                            autocomplete="new-password"
+                                            placeholder="Ulangi kata sandi"
+                                            required>
+                                        <button
+                                            type="button"
+                                            class="cw-auth-password-toggle"
+                                            data-toggle-password="signup_password_confirm"
+                                            aria-label="Tampilkan konfirmasi kata sandi">
+                                            Lihat
+                                        </button>
+                                    </div>
+                                    <small class="cw-auth-error" data-error-for="signup_password_confirm"></small>
+                                </div>
+
+                                <div class="cw-auth-info">
+                                    <span aria-hidden="true">◇</span>
+                                    <p>Kata sandi akan diproses di server menggunakan hash. Jangan gunakan kata sandi akun pentingmu.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- TAHAP 3: PREFERENSI -->
+                        <section class="cw-signup-step" data-signup-step="3" hidden>
+                            <div class="cw-auth-heading">
+                                <span class="cw-auth-step-label">03 / PREFERENSI</span>
+                                <h2>Apa yang ingin <i>kamu jelajahi?</i></h2>
+                                <p>Pilih minatmu agar pengalaman menjelajahi koleksi terasa lebih relevan.</p>
+                            </div>
+
+                            <fieldset class="cw-auth-fieldset">
+                                <legend>Minat koleksi * (pilih minimal satu)</legend>
+
+                                <div class="cw-auth-interest-grid">
+                                    <label class="cw-auth-interest">
+                                        <input type="checkbox" name="interests[]" value="Motif batik">
+                                        <span>
+                                            <strong>Motif Batik</strong>
+                                            <small>Makna dan filosofi motif</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="cw-auth-interest">
+                                        <input type="checkbox" name="interests[]" value="Sejarah budaya">
+                                        <span>
+                                            <strong>Sejarah Budaya</strong>
+                                            <small>Asal-usul dan tradisi</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="cw-auth-interest">
+                                        <input type="checkbox" name="interests[]" value="Teknik pembuatan">
+                                        <span>
+                                            <strong>Teknik Pembuatan</strong>
+                                            <small>Proses dan keterampilan</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="cw-auth-interest">
+                                        <input type="checkbox" name="interests[]" value="Riset dan pendidikan">
+                                        <span>
+                                            <strong>Riset & Pendidikan</strong>
+                                            <small>Referensi dan pembelajaran</small>
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <small class="cw-auth-error" id="cw-interest-error"></small>
+                            </fieldset>
+
+                            <div class="cw-auth-field cw-auth-visitor-type">
+                                <label for="signup_visitor_type">Tujuan kunjungan *</label>
+                                <select id="signup_visitor_type" name="visitor_type" required>
+                                    <option value="">Pilih tujuan kunjungan</option>
+                                    <option value="Belajar">Belajar dan menambah wawasan</option>
+                                    <option value="Penelitian">Penelitian dan tugas akademik</option>
+                                    <option value="Eksplorasi budaya">Eksplorasi budaya</option>
+                                    <option value="Umum">Menjelajahi koleksi secara umum</option>
+                                </select>
+                                <small class="cw-auth-error" data-error-for="signup_visitor_type"></small>
+                            </div>
+
+                            <label class="cw-auth-consent">
+                                <input id="signup_terms" name="terms" type="checkbox" value="1" required>
+                                <span>Saya menyetujui penggunaan data pendaftaran untuk pengelolaan akun museum dan memahami bahwa kata sandi tidak boleh dibagikan.</span>
+                            </label>
+                            <small class="cw-auth-error" id="cw-terms-error"></small>
+                        </section>
+
+                        <!-- TAHAP 4: RINGKASAN -->
+                        <section class="cw-signup-step" data-signup-step="4" hidden>
+                            <div class="cw-auth-heading">
+                                <span class="cw-auth-step-label">04 / RINGKASAN</span>
+                                <h2>Periksa kembali <i>datamu.</i></h2>
+                                <p>Pastikan informasi yang dimasukkan sudah benar sebelum membuat akun.</p>
+                            </div>
+
+                            <div id="cw-signup-summary" class="cw-auth-summary"></div>
+
+                            <div class="cw-auth-info">
+                                <span aria-hidden="true">◇</span>
+                                <p>Untuk keamanan, kata sandi tidak ditampilkan dalam ringkasan.</p>
+                            </div>
+                        </section>
+
+                        <!-- NAVIGASI TAHAP -->
+                        <div class="cw-signup-actions" id="cw-signup-actions">
+                            <button
+                                class="cw-auth-button-secondary"
+                                id="cw-signup-back"
+                                type="button"
+                                hidden>
+                                <span aria-hidden="true">←</span> Kembali
+                            </button>
+
+                            <span class="cw-auth-required-note">* Wajib diisi</span>
+
+                            <button
+                                class="cw-auth-submit cw-auth-next"
+                                id="cw-signup-next"
+                                type="button">
+                                Lanjutkan <span aria-hidden="true">→</span>
+                            </button>
+
+                            <button
+                                class="cw-auth-submit cw-auth-next"
+                                id="cw-signup-submit"
+                                type="submit"
+                                hidden>
+                                Buat Akun <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- TAHAP 5: SELESAI -->
+                    <section class="cw-signup-success" id="cw-signup-success" hidden>
+                        <div class="cw-auth-success-icon" aria-hidden="true">✓</div>
+                        <span class="cw-auth-step-label">PENDAFTARAN SELESAI</span>
+                        <h2>Selamat datang di <i>Citra Wastra.</i></h2>
+                        <p id="cw-signup-success-message">
+                            Akunmu berhasil dibuat.
+                        </p>
+
+                        <div class="cw-auth-success-detail">
+                            <small>USERNAME</small>
+                            <strong id="cw-signup-success-username">—</strong>
+                        </div>
+
+                        <button
+                            class="cw-auth-submit"
+                            id="cw-success-login"
+                            type="button">
+                            Masuk ke Akun <span aria-hidden="true">→</span>
+                        </button>
+                    </section>
+                </section>
+
+                <footer class="cw-auth-footer">
+                    <span>© Citra Wastra Museum</span>
+                    <span>Merawat Warisan Nusantara</span>
+                </footer>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

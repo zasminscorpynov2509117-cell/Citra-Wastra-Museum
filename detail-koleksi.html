@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Informasi detail koleksi batik Citra Wastra Museum">
+  <title>Detail Koleksi | Citra Wastra Museum</title>
+  <link rel="stylesheet" href="../public/css/style.css">
+</head>
+<body class="detail-page">
+
+  
+<!-- HEADER -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="../index.html" class="brand">
+            <div class="brand-logo">
+                <img src="../public/images/logo/logo-citra-wastra.png"
+                     alt="Logo Citra Wastra">
+            </div>
+
+            <div class="brand-text">
+                <span class="brand-name">CITRA WASTRA</span>
+                <span class="brand-subtitle">
+                    MUSEUM WASTRA NUSANTARA
+                </span>
+            </div>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="../index.html">Beranda</a>
+            <a href="koleksi.html" class="active">Koleksi</a>
+            <a href="#">Tentang</a>
+            <a href="#">Edukasi</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="search-button" aria-label="Cari">
+                <span>⌕</span>
+            </button>
+
+            <div class="nav-account" id="navAccount">
+            <a href="login.html" class="login-link">Masuk</a>
+          </div>
+
+            <button class="mobile-menu"
+                    id="mobileMenu"
+                    aria-label="Buka menu"
+                    aria-expanded="false">
+                ☰
+            </button>
+        </div>
+
+    </div>
+</header>
+
+  <main class="detail-main">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Beranda</a><span aria-hidden="true">/</span>
+      <a href="koleksi.html">Koleksi</a><span aria-hidden="true">/</span>
+      <span id="breadcrumbTitle" aria-current="page">Detail Koleksi</span>
+    </nav>
+
+    <section class="detail-hero" aria-labelledby="detailTitle">
+      <div class="detail-image-wrap">
+        <img id="detailImage" class="detail-image" alt="">
+        <span class="detail-image-label">Koleksi Citra Wastra</span>
+      </div>
+      <div class="detail-intro">
+        <p class="detail-eyebrow" id="detailRegion">KOLEKSI BATIK NUSANTARA</p>
+        <h1 id="detailTitle">Nama Batik</h1>
+        <p class="detail-location" id="detailLocation">Asal daerah</p>
+        <div class="detail-title-line"></div>
+        <h2>Makna Motif</h2>
+        <p id="detailMeaning"></p>
+      </div>
+    </section>
+
+    <section class="detail-description" aria-labelledby="descriptionTitle">
+      <div class="detail-section-heading">
+        <span aria-hidden="true">01</span>
+        <h2 id="descriptionTitle">Narasi dan Deskripsi</h2>
+      </div>
+      <p id="detailDescription"></p>
+    </section>
+
+    <section class="detail-facts" aria-label="Rincian karakteristik koleksi">
+      <article class="detail-fact">
+        <span class="detail-fact-label">Teknik</span>
+        <p id="detailTechnique"></p>
+      </article>
+      <article class="detail-fact">
+        <span class="detail-fact-label">Motif</span>
+        <p id="detailMotif"></p>
+      </article>
+      <article class="detail-fact">
+        <span class="detail-fact-label">Bahan</span>
+        <p id="detailMaterial"></p>
+      </article>
+      <article class="detail-fact">
+        <span class="detail-fact-label">Periode</span>
+        <p id="detailPeriod"></p>
+      </article>
+    </section>
+
+    <section class="detail-source" aria-labelledby="sourceTitle">
+      <h2 id="sourceTitle">Referensi Narasi</h2>
+      <p id="detailSource"></p>
+      <a id="detailSourceLink" target="_blank"
+        rel="noopener noreferrer" hidden>
+        Buka artikel sumber
+      </a>
+    </section>
+
+    <div class="detail-back-wrap">
+      <a href="koleksi.html" class="detail-back-link">
+        ← Kembali ke Katalog Koleksi
+      </a>
+    </div>
+  </main>
+
+  
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-brand">
+        <h3>CITRA WASTRA</h3>
+
+        <p>Museum Wastra Nusantara</p>
+
+        <span>
+            Warisan Nusantara,
+            dilihat dari perspektif masa kini.
+        </span>
+    </div>
+
+    <div class="footer-column">
+        <h4>EXPLORE</h4>
+
+        <a href="koleksi.html">Koleksi</a>
+        <a href="koleksi.html">Batik</a>
+        <a href="koleksi.html">Wastra Nusantara</a>
+    </div>
+
+    <div class="footer-column">
+        <h4>INFORMATION</h4>
+
+        <a href="#">Tentang Kami</a>
+        <a href="#">Edukasi</a>
+        <a href="#">Kontak</a>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 Zasmin Scorpynov</span>
+        <span>Museum Wastra Nusantara</span>
+    </div>
+
+</footer>
+
+<script src="../public/js/batik-data.js"></script>
+<script src="../public/js/detail-koleksi.js"></script>
+
+<script src="../public/js/session.js"></script>
+
+</body>
+</html>
